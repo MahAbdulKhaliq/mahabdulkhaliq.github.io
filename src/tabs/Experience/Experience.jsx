@@ -51,7 +51,9 @@ function byDate(a, b) {
 }
 
 // The job list. Styled by the shared .row and .points classes, and laid out
-// as a log by ExperienceTab.css. Each job is its title and dates, a
+// as a log by ExperienceTab.css. Each job is its employer and dates, its
+// title (which also names the employer for screen readers) in a header that
+// stays at the top of the box until the next job's header pushes it out, a
 // "Highlights" row, a closed row per area, then its skills, so the whole
 // list stays short enough to scan on a phone. Only the latest job's
 // highlights start open, so a visitor who clicks nothing still reads some.
@@ -60,10 +62,18 @@ export default function Experience() {
     <ol className="rows">
       {experience.map((job, index) => (
         <li key={job.role + job.dates} className="row job">
-          <h3>
-            {job.role}, {job.company}
-          </h3>
-          <p className="meta">{job.dates}</p>
+          <div className="job-head">
+            <div className="job-org">
+              <p className="job-employer" aria-hidden="true">
+                {job.company}
+              </p>
+              <p className="meta">{job.dates}</p>
+            </div>
+            <h3>
+              {job.role}
+              <span className="sr-only">, {job.company}</span>
+            </h3>
+          </div>
           <ul className="job-areas">
             <Area area={{ title: 'Highlights', points: job.highlights }} startOpen={index === 0} />
             {[...(job.areas ?? [])].sort(byDate).map((area) => (
