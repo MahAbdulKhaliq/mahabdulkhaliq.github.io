@@ -68,9 +68,12 @@
   width: 100%;
 }
 
-/* One character wide, so it turns around its own centre. */
+/* One character wide and one line tall, so it turns around its own centre.
+   Without align-self it would stretch to a wrapped title's height and swing
+   down and right as it turns. */
 .job-area-mark {
   justify-self: start;
+  align-self: start;
   width: 1ch;
   text-align: center;
   transition: transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1);
