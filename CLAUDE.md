@@ -17,7 +17,7 @@ npm run preview    # serve the production build
 
 There is no linter and there are no tests. `npm run build` is the check that the code compiles.
 
-`resume\build.ps1` regenerates `public/resume.pdf` from `resume/resume.html` using headless Chrome or Edge.
+`public/resume.pdf` is copied in from the user's own LaTeX résumé (kept outside this repo). Don't run `resume\build.ps1`: it rebuilds the PDF from the old `resume/resume.html` and would overwrite it.
 
 ## Architecture
 

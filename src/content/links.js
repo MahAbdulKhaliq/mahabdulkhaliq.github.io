@@ -3,7 +3,7 @@
 export const links = [
   { label: 'LinkedIn', icon: 'linkedin', href: 'https://www.linkedin.com/in/mahabdulkhaliq' },
   { label: 'GitHub', icon: 'github', href: 'https://github.com/MahAbdulKhaliq' },
-  { label: 'Resume (PDF)', icon: 'file', href: './resume.pdf' }, // built from resume/resume.html
+  { label: 'Resume (PDF)', icon: 'file', href: './resume.pdf' }, // copied in from the user's own LaTeX resume
   { label: 'Email', icon: 'mail', href: 'mailto:mahabdulkhaliq@gmail.com' },
 ]
 
