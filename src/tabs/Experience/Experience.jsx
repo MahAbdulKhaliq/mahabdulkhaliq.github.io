@@ -1,4 +1,4 @@
-import { useId, useState } from 'react'
+import { useId, useLayoutEffect, useRef, useState } from 'react'
 import { experience } from '../../content/experience.js'
 import Reveal from '../../components/Reveal/Reveal.jsx'
 
@@ -8,6 +8,19 @@ function Area({ area, startOpen = false }) {
   const [open, setOpen] = useState(startOpen)
   const id = useId()
   const sub = [area.dates, area.role].filter(Boolean).join(' · ')
+
+  // Closing an area from its stuck title would leave the reader past its
+  // end, further down the list. Scroll back by how far the area's top has
+  // gone above its title first, so the closed title stays where it was.
+  function toggle(event) {
+    if (open) {
+      const item = event.currentTarget.closest('.job-area')
+      const above = item.querySelector('h4').getBoundingClientRect().top - item.getBoundingClientRect().top
+      if (above > 0) item.closest('.out-scroll')?.scrollBy(0, -above)
+    }
+    setOpen((value) => !value)
+  }
+
   return (
     <li className="job-area">
       <h4>
@@ -16,7 +29,7 @@ function Area({ area, startOpen = false }) {
           className="text-button reveal-toggle job-area-toggle"
           aria-expanded={open}
           aria-controls={id}
-          onClick={() => setOpen((value) => !value)}
+          onClick={toggle}
         >
           <span className="job-area-mark" aria-hidden="true">
             ▸
@@ -61,32 +74,53 @@ export default function Experience() {
   return (
     <ol className="rows">
       {experience.map((job, index) => (
-        <li key={job.role + job.dates} className="row job">
-          <div className="job-head">
-            <div className="job-org">
-              <p className="job-employer" aria-hidden="true">
-                {job.company}
-              </p>
-              <p className="meta">{job.dates}</p>
-            </div>
-            <h3>
-              {job.role}
-              <span className="sr-only">, {job.company}</span>
-            </h3>
-          </div>
-          <ul className="job-areas">
-            <Area area={{ title: 'Highlights', points: job.highlights }} startOpen={index === 0} />
-            {[...(job.areas ?? [])].sort(byDate).map((area) => (
-              <Area key={area.title} area={area} />
-            ))}
-          </ul>
-          {job.skills && (
-            <p className="meta job-skills">
-              <span className="tags-label">Skills:</span> {job.skills.join(', ')}
-            </p>
-          )}
-        </li>
+        <Job key={job.role + job.dates} job={job} first={index === 0} />
       ))}
     </ol>
+  )
+}
+
+// One job. Its header's height goes in --job-head-h, so an open area's title
+// can stick just below the header (see ExperienceTab.css). The height changes
+// with the width, since a long title wraps on a phone.
+function Job({ job, first }) {
+  const jobRef = useRef(null)
+  const headRef = useRef(null)
+
+  useLayoutEffect(() => {
+    const head = headRef.current
+    const update = () => jobRef.current.style.setProperty('--job-head-h', `${head.offsetHeight}px`)
+    update()
+    const observer = new ResizeObserver(update)
+    observer.observe(head)
+    return () => observer.disconnect()
+  }, [])
+
+  return (
+    <li ref={jobRef} className="row job">
+      <div ref={headRef} className="job-head">
+        <div className="job-org">
+          <p className="job-employer" aria-hidden="true">
+            {job.company}
+          </p>
+          <p className="meta">{job.dates}</p>
+        </div>
+        <h3>
+          {job.role}
+          <span className="sr-only">, {job.company}</span>
+        </h3>
+      </div>
+      <ul className="job-areas">
+        <Area area={{ title: 'Highlights', points: job.highlights }} startOpen={first} />
+        {[...(job.areas ?? [])].sort(byDate).map((area) => (
+          <Area key={area.title} area={area} />
+        ))}
+      </ul>
+      {job.skills && (
+        <p className="meta job-skills">
+          <span className="tags-label">Skills:</span> {job.skills.join(', ')}
+        </p>
+      )}
+    </li>
   )
 }

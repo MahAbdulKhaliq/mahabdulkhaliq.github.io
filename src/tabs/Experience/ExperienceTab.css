@@ -3,10 +3,12 @@
    The background hides the text scrolling under it, and a dashed rule like
    the one between jobs marks where it ends, so text cut off under it doesn't
    look like it fades into the page. */
+/* Above an area's stuck title (z-index 1), which slides up under it as that
+   area scrolls out. */
 .job-head {
   position: sticky;
   top: 0;
-  z-index: 1;
+  z-index: 2;
   margin-top: calc(-1 * var(--space-2));
   padding: var(--space-2) 0;
   border-bottom: 1px dashed color-mix(in srgb, var(--dim) 60%, var(--bg));
@@ -60,6 +62,19 @@
 .job-area h4 {
   margin: 0;
   font-size: inherit;
+}
+
+/* An open area's title sticks just below the job header while its points
+   scroll past, so a reader on a phone sees which part they're in and can
+   close it without scrolling back. It sticks only inside its own area, so
+   the one in view is the one shown. --job-head-h is set by Experience.jsx. */
+.job-area:has(> h4 > [aria-expanded='true']) > h4 {
+  position: sticky;
+  top: var(--job-head-h, 0px);
+  z-index: 1;
+  padding-bottom: var(--space-1);
+  border-bottom: 1px dashed color-mix(in srgb, var(--dim) 60%, var(--bg));
+  background: var(--bg);
 }
 
 .job-area-toggle {
