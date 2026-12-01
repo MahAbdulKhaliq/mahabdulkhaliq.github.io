@@ -34,6 +34,17 @@ There is no linter and there are no tests. `npm run build` is the check that the
 
 Styles sit next to their components (`Foo/Foo.jsx` imports `./Foo.css`). `src/main.jsx` imports the global `styles/base.css` (tokens, reset, page layout) and `styles/shared.css` (classes several tabs use: `.row`, `.meta`, `.points`, `.prose`, `.cursor`, `.text-button`) before `App`. The rest of the CSS is bundled in module import order. So when two rules of equal specificity overlap, the stylesheet imported later wins. For example, `Projects.css` overrides `.photo`'s aspect ratio only because `Projects.jsx` imports `Photo` first. Keep this in mind when you move rules between files. Colours come from the custom properties in `base.css` (`--bg`, `--text`, `--dim`, `--rule`, `--green`, `--amber`). The phone breakpoint is `max-width: 720px`.
 
+## Sticky headers and collapsible sections
+
+Experience uses both, and they are meant to be reused on other tabs (About, Projects). What worked, and the traps hit building it:
+
+- **Collapsible rows.** Use an `h4 > button` with `aria-expanded` and `aria-controls`, and put the body in `<Reveal id open>`. Don't build another slide-open: `Reveal` already animates `grid-template-rows` 0fr→1fr, hides closed content from screen readers and the Tab key with a delayed `visibility`, and turns animation off with `data-motion='off'`. Its `.reveal-body` has no padding, so a closed row takes no height. Spacing goes on the children. Sort or default-open rows in the component (`byDate`, `startOpen`), not by hand-ordering the content file. On a phone, a few closed rows read far better than long open text.
+- **A rotating ▸ marker** needs `width: 1ch`, `justify-self: start` and `align-self: start`. Without `align-self`, a title that wraps stretches the marker's box, and the marker swings down and to the right as it turns.
+- **Sticky headers inside the box.** `.out-scroll` is the scroll container, so use `position: sticky; top: 0` with `background: var(--bg)`. End the header with a dashed rule (`1px dashed color-mix(in srgb, var(--dim) 60%, var(--bg))`, since `--rule` is too faint) so that text cut off under it doesn't look like it fades into the page. Give it a matching negative `margin-top` and `padding` so nothing shows above it. Add `.out-scroll:has(.your-head) { scroll-padding-top: … }` (larger on a phone) so that focused items scroll clear of it.
+- **A sticky element only sticks within its containing block.** Inside a grid, that's its own grid area. So a header that must stick through a whole entry can't be a grid item next to the rest. Make the header itself the grid, and indent the rest of the entry to line up (`.job-head` and `--job-left`).
+- **Stacked sticky headers.** A second header sticks at `top: var(--outer-head-h)`. A layout effect plus a `ResizeObserver` sets that height in px on the entry (see `Job` in `Experience.jsx`), because the outer header's height changes when its title wraps. Give the outer header a higher `z-index` (2 over 1), or an inner title that is scrolling out paints over it. Only make an inner title sticky while it is open (`:has(> h4 > [aria-expanded='true'])`).
+- **Closing from a stuck title.** Before collapsing, scroll the container back by how far the row's top sits above its title (`toggle` in `Area`). Otherwise the reader ends up past the row they just closed.
+
 ## Working in this repo
 
 - Commit or push only when asked. The user often wants to review changes in the local preview first.
