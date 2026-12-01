@@ -1,13 +1,15 @@
-import { useState } from 'react'
+import { useId, useState } from 'react'
 import { projects, projectsNote } from '../../content/projects.js'
 import Section from '../../components/Section/Section.jsx'
 import Photo from '../../components/Photo/Photo.jsx'
 import ExternalLink from '../../components/ExternalLink/ExternalLink.jsx'
 import './Projects.css'
 
-// Everything a search can match: the name, summary, stack and year.
+// Everything a search can match: the name, summary, details, stack and year.
 function searchText(project) {
-  return [project.name, project.summary, project.stack.join(' '), project.year].join(' ').toLowerCase()
+  return [project.name, project.summary, project.details ?? '', project.stack.join(' '), project.year]
+    .join(' ')
+    .toLowerCase()
 }
 
 // A project's screenshot. When the project has a live demo, the screenshot
@@ -36,6 +38,48 @@ function Shot({ project }) {
   )
 }
 
+// One project's text. A project with `details` shows its summary and a
+// "more info" toggle that opens the rest underneath.
+function ProjectText({ project }) {
+  const [open, setOpen] = useState(false)
+  const detailsId = useId()
+  return (
+    <div>
+      <h3>
+        {project.name} <span className="project-year">{project.year}</span>
+      </h3>
+      <p>{project.summary}</p>
+      {project.details && (
+        <>
+          {/* Always rendered so it can slide open; hidden from screen readers
+              and the Tab key while closed (see Projects.css). */}
+          <div id={detailsId} className="project-details" data-open={open || undefined}>
+            <div>
+              <p>{project.details}</p>
+            </div>
+          </div>
+          <button
+            type="button"
+            className="text-button project-more"
+            aria-expanded={open}
+            aria-controls={detailsId}
+            onClick={() => setOpen((value) => !value)}
+          >
+            {open ? 'less info ▴' : 'more info ▾'}
+          </button>
+        </>
+      )}
+      <p className="meta project-tags">
+        <span className="project-tags-label">Tags:</span> {project.stack.join(', ')}
+      </p>
+      <p className="row-links">
+        {project.repo && <ExternalLink href={project.repo}>View code</ExternalLink>}
+        {project.demo && <ExternalLink href={project.demo}>Open live demo</ExternalLink>}
+      </p>
+    </div>
+  )
+}
+
 // Rows use the shared .row classes in styles/shared.css. A project with a
 // screenshot shows it beside the text; one without gets no image area at all.
 export default function Projects({ tab }) {
@@ -51,36 +95,40 @@ export default function Projects({ tab }) {
 
   return (
     <Section tab={tab}>
-      <div className="project-tools">
-        <label className="project-search">
-          <span className="prompt" aria-hidden="true">
-            $ grep
-          </span>
-          <input
-            type="search"
-            value={query}
-            onChange={(event) => setQuery(event.target.value)}
-            placeholder="search projects"
-            aria-label="Search projects"
-            spellCheck={false}
-            autoComplete="off"
-          />
-        </label>
-        <button
-          type="button"
-          className="text-button project-sort"
-          onClick={() => setNewestFirst((value) => !value)}
-        >
-          sort: {newestFirst ? 'newest' : 'oldest'} first {newestFirst ? '↓' : '↑'}
-        </button>
-      </div>
+      {/* The search bar, sort button and match count stay at the top of the
+          box while the list scrolls under them. */}
+      <div className="project-head">
+        <div className="project-tools">
+          <label className="project-search">
+            <span className="prompt" aria-hidden="true">
+              $ grep
+            </span>
+            <input
+              type="search"
+              value={query}
+              onChange={(event) => setQuery(event.target.value)}
+              placeholder="search projects"
+              aria-label="Search projects"
+              spellCheck={false}
+              autoComplete="off"
+            />
+          </label>
+          <button
+            type="button"
+            className="text-button project-sort"
+            onClick={() => setNewestFirst((value) => !value)}
+          >
+            sort: {newestFirst ? 'newest' : 'oldest'} first {newestFirst ? '↓' : '↑'}
+          </button>
+        </div>
 
-      <p className="project-count meta" aria-live="polite">
-        {words.length > 0 &&
-          (shown.length === 0
-            ? `No projects match "${query.trim()}".`
-            : `${shown.length} of ${projects.length} projects match.`)}
-      </p>
+        <p className="project-count meta" aria-live="polite">
+          {words.length > 0 &&
+            (shown.length === 0
+              ? `No projects match "${query.trim()}".`
+              : `${shown.length} of ${projects.length} projects match.`)}
+        </p>
+      </div>
 
       <ul className="rows">
         {projectsNote && words.length === 0 && (
@@ -91,17 +139,7 @@ export default function Projects({ tab }) {
         {shown.map((project) => (
           <li key={project.name} className={project.image ? 'row project has-shot' : 'row project'}>
             {project.image && <Shot project={project} />}
-            <div>
-              <h3>
-                {project.name} <span className="project-year">{project.year}</span>
-              </h3>
-              <p>{project.summary}</p>
-              <p className="meta">{project.stack.join(', ')}</p>
-              <p className="row-links">
-                {project.repo && <ExternalLink href={project.repo}>View code</ExternalLink>}
-                {project.demo && <ExternalLink href={project.demo}>Open live demo</ExternalLink>}
-              </p>
-            </div>
+            <ProjectText project={project} />
           </li>
         ))}
       </ul>

@@ -1,12 +1,16 @@
-// Leave repo or demo as '' to hide that link. `image` is a screenshot shown
-// beside the project; leave it as '' for none, and the text takes the full width.
+// Leave repo or demo as '' to hide that link. `details` is optional: longer
+// text kept behind a "more info" toggle under the summary; leave it out for none.
+// `image` is a screenshot shown beside the project; leave it as '' for none,
+// and the text takes the full width.
 // `year` is when it was built; the Projects section sorts by it (newest first by default).
 export const projects = [
   {
     name: 'Voltway',
     year: 2026,
     summary:
-      "A free, no-login website for EV drivers and shoppers. It has a map of public chargers across Canada and the US, a trip planner that picks charging stops from your car's charging curve and plug types (including trips across the border), and specs and charging curves for 1,433 versions of the EVs sold in both countries, where every figure names its source. Car and charger data comes from six government and community open datasets, checked against JSON Schema at build time and refreshed monthly by GitHub Actions; routing and place search run in Vercel Functions. Built with Claude Code, using custom subagents for data research, fact-checking and UI testing, and skills and hooks for shipping and QA.",
+      "A free, no-login website for EV drivers and shoppers. It has a map of public chargers across Canada and the US, a trip planner that picks charging stops from your car's charging curve and plug types (including trips across the border), and specs and charging curves for 1,433 versions of the EVs sold in both countries, where every figure names its source.",
+    details:
+      "Car and charger data comes from six government and community open datasets, checked against JSON Schema at build time and refreshed monthly by GitHub Actions; routing and place search run in Vercel Functions. Built with Claude Code, using custom subagents for data research, fact-checking and UI testing, and skills and hooks for shipping and QA.",
     stack: [
       'Astro',
       'React',
@@ -29,7 +33,9 @@ export const projects = [
     name: 'Finance Toolkit',
     year: 2026,
     summary:
-      'Four connected personal-finance calculators: what fund fees (MER) really cost over the years, CAGR, renting versus buying a home, and the age you could retire at. Each one reads as a sentence you edit in place, answered by a single figure. A shared fund library links the tools, a Canada/US switch changes the currency and mortgage rules, and every scenario lives in its link, so you can share it by copying the URL. The finance logic is pure functions covered by unit tests.',
+      'Four connected personal-finance calculators: what fund fees (MER) really cost over the years, CAGR, renting versus buying a home, and the age you could retire at. Each one reads as a sentence you edit in place, answered by a single figure.',
+    details:
+      'A shared fund library links the tools, a Canada/US switch changes the currency and mortgage rules, and every scenario lives in its link, so you can share it by copying the URL. The finance logic is pure functions covered by unit tests.',
     stack: ['React', 'TypeScript', 'Vite', 'Tailwind CSS', 'Recharts', 'Zustand', 'Vitest'],
     repo: 'https://github.com/MahAbdulKhaliq/finance-toolkit',
     demo: 'https://mahabdulkhaliq.github.io/finance-toolkit/',

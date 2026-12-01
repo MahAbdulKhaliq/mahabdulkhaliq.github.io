@@ -1,10 +1,26 @@
-/* The search bar and sort button above the list. */
+/* The search bar, sort button and match count stay at the top of the box
+   while the list scrolls under them. The header takes over the top padding of
+   .out, so it keeps the same gap above it once it sticks, and its background
+   hides the rows passing beneath. */
+.project-head {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  margin-top: calc(-1 * var(--space-4));
+  padding: var(--space-4) 0 var(--space-6);
+  background: var(--bg);
+}
+
+/* A link that takes focus scrolls clear of the header. */
+.out-scroll:has(.project-head) {
+  scroll-padding-top: 6.5rem;
+}
+
 .project-tools {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: var(--space-3) var(--space-6);
-  margin-bottom: var(--space-6);
 }
 
 .project-search {
@@ -53,11 +69,69 @@
 }
 
 .project-count {
-  margin: calc(-1 * var(--space-2)) 0 var(--space-4);
+  margin: var(--space-4) 0 calc(var(--space-4) - var(--space-6));
 }
 
 .project-count:empty {
   display: none;
+}
+
+/* The rest of a long description, opened by "more info". It slides open by
+   animating its one grid row between 0fr and 1fr. While closed it is
+   visibility: hidden, which also keeps it from screen readers; on closing
+   that waits for the slide to finish. */
+.project-details {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition:
+    grid-template-rows 0.3s cubic-bezier(0.2, 0.7, 0.2, 1),
+    visibility 0s 0.3s;
+}
+
+.project-details[data-open] {
+  grid-template-rows: 1fr;
+  visibility: visible;
+  transition:
+    grid-template-rows 0.3s cubic-bezier(0.2, 0.7, 0.2, 1),
+    visibility 0s;
+}
+
+/* The clipping wrapper has no padding, so it closes all the way; the gap
+   above the text is inside it and closes with the text. */
+.project-details > div {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.project-details p {
+  margin-top: var(--space-2);
+}
+
+[data-motion='off'] .project-details {
+  transition: none;
+}
+
+.project-more {
+  margin-top: var(--space-2);
+  color: var(--green);
+  font-size: var(--fs-small);
+  font-weight: 700;
+}
+
+.project-more:hover {
+  color: var(--amber);
+}
+
+/* The stack list, labelled so it reads as tags. */
+.project-tags-label {
+  color: var(--text);
+  font-weight: 700;
+}
+
+/* .text-button turns off the pointer when animations are off; these still work. */
+[data-motion='off'] .project-more {
+  cursor: pointer;
 }
 
 /* "More to come..." sits at the top, just under the search bar's own dashed
@@ -111,5 +185,15 @@
 
   .project.has-shot > :first-child {
     max-width: 22rem;
+  }
+
+  /* .out has less padding here, and the tools wrap onto two lines. */
+  .project-head {
+    margin-top: calc(-1 * var(--space-2));
+    padding-top: var(--space-2);
+  }
+
+  .out-scroll:has(.project-head) {
+    scroll-padding-top: 9rem;
   }
 }
