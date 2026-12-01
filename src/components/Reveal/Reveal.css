@@ -1,0 +1,50 @@
+/* A region that slides open by animating its one grid row between 0fr and
+   1fr. While closed it is visibility: hidden, which also keeps it from
+   screen readers and the Tab key; on closing that waits for the slide to
+   finish. */
+.reveal {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition:
+    grid-template-rows 0.3s cubic-bezier(0.2, 0.7, 0.2, 1),
+    visibility 0s 0.3s;
+}
+
+.reveal[data-open] {
+  grid-template-rows: 1fr;
+  visibility: visible;
+  transition:
+    grid-template-rows 0.3s cubic-bezier(0.2, 0.7, 0.2, 1),
+    visibility 0s;
+}
+
+[data-motion='off'] .reveal {
+  transition: none;
+}
+
+/* The clipping wrapper has no padding, so it closes all the way; the gap
+   above the content is inside it and closes with it. */
+.reveal-body {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.reveal-body > :first-child {
+  margin-top: var(--space-2);
+}
+
+/* The button that opens a region. .text-button turns off the pointer when
+   animations are off; these still work. */
+.reveal-toggle {
+  color: var(--green);
+  font-weight: 700;
+}
+
+.reveal-toggle:hover {
+  color: var(--amber);
+}
+
+[data-motion='off'] .reveal-toggle {
+  cursor: pointer;
+}

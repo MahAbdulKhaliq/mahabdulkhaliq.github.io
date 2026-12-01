@@ -1,6 +1,64 @@
+/* A job's highlights and areas: one closed line each, an area with its
+   dates and role under it. */
+.job-areas {
+  margin-top: var(--space-3);
+}
+
+.job-areas > li + li {
+  margin-top: var(--space-2);
+}
+
+.job-area h4 {
+  margin: 0;
+  font-size: inherit;
+}
+
+.job-area-toggle {
+  display: grid;
+  grid-template-columns: 2ch minmax(0, 1fr);
+  width: 100%;
+}
+
+/* One character wide, so it turns around its own centre. */
+.job-area-mark {
+  justify-self: start;
+  width: 1ch;
+  text-align: center;
+  transition: transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.job-area-toggle[aria-expanded='true'] .job-area-mark {
+  transform: rotate(90deg);
+}
+
+[data-motion='off'] .job-area-mark {
+  transition: none;
+}
+
+.job-area-sub {
+  grid-column: 2;
+  color: var(--dim);
+  font-size: var(--fs-small);
+  font-weight: 400;
+}
+
+/* The points line up with the area's title, past the arrow. */
+.job-area .reveal {
+  padding-left: 2ch;
+}
+
+.job-area .points li + li {
+  margin-top: var(--space-1);
+}
+
+.job-skills {
+  margin-top: var(--space-4);
+}
+
 /* The job list reads like a log: on a wide screen each entry's dates sit in
    a column on the left, with the title and what was done beside them. On a
-   phone the dates go back under the title. */
+   phone the dates go back under the title. Everything but the dates goes in
+   the second column, one row each, in order. */
 @media (min-width: 721px) {
   .job {
     display: grid;
@@ -9,19 +67,17 @@
     align-items: baseline;
   }
 
-  .job h3 {
+  .job > * {
     grid-column: 2;
+  }
+
+  .job h3 {
     grid-row: 1;
   }
 
-  .job .meta {
+  .job > .meta:first-of-type {
     grid-column: 1;
     grid-row: 1;
     margin-top: 0;
-  }
-
-  .job .points {
-    grid-column: 2;
-    grid-row: 2;
   }
 }

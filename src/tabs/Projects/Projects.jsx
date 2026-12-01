@@ -1,8 +1,9 @@
-import { useId, useState } from 'react'
+import { useState } from 'react'
 import { projects, projectsNote } from '../../content/projects.js'
 import Section from '../../components/Section/Section.jsx'
 import Photo from '../../components/Photo/Photo.jsx'
 import ExternalLink from '../../components/ExternalLink/ExternalLink.jsx'
+import MoreInfo from '../../components/MoreInfo/MoreInfo.jsx'
 import './Projects.css'
 
 // Everything a search can match: the name, summary, details, stack and year.
@@ -38,11 +39,9 @@ function Shot({ project }) {
   )
 }
 
-// One project's text. A project with `details` shows its summary and a
-// "more info" toggle that opens the rest underneath.
+// One project's text. A project with `details` keeps them under a
+// "more info" toggle below the summary.
 function ProjectText({ project }) {
-  const [open, setOpen] = useState(false)
-  const detailsId = useId()
   return (
     <div>
       <h3>
@@ -50,27 +49,12 @@ function ProjectText({ project }) {
       </h3>
       <p>{project.summary}</p>
       {project.details && (
-        <>
-          {/* Always rendered so it can slide open; hidden from screen readers
-              and the Tab key while closed (see Projects.css). */}
-          <div id={detailsId} className="project-details" data-open={open || undefined}>
-            <div>
-              <p>{project.details}</p>
-            </div>
-          </div>
-          <button
-            type="button"
-            className="text-button project-more"
-            aria-expanded={open}
-            aria-controls={detailsId}
-            onClick={() => setOpen((value) => !value)}
-          >
-            {open ? 'less info ▴' : 'more info ▾'}
-          </button>
-        </>
+        <MoreInfo>
+          <p>{project.details}</p>
+        </MoreInfo>
       )}
-      <p className="meta project-tags">
-        <span className="project-tags-label">Tags:</span> {project.stack.join(', ')}
+      <p className="meta">
+        <span className="tags-label">Tags:</span> {project.stack.join(', ')}
       </p>
       <p className="row-links">
         {project.repo && <ExternalLink href={project.repo}>View code</ExternalLink>}

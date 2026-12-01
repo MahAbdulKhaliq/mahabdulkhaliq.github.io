@@ -112,3 +112,9 @@
 [data-motion='off'] .text-button {
   cursor: default;
 }
+
+/* The label in front of a list of tags or skills under a project or job. */
+.tags-label {
+  color: var(--text);
+  font-weight: 700;
+}
