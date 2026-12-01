@@ -3,8 +3,8 @@
    The background hides the text scrolling under it, and a dashed rule like
    the one between jobs marks where it ends, so text cut off under it doesn't
    look like it fades into the page. */
-/* Above an area's stuck title (z-index 1), which slides up under it as that
-   area scrolls out. */
+/* Above an area's stuck title (z-index 1 in Fold.css), which slides up
+   under it as that area scrolls out. */
 .job-head {
   position: sticky;
   top: 0;
@@ -59,61 +59,8 @@
   margin-top: var(--space-2);
 }
 
-.job-area h4 {
-  margin: 0;
-  font-size: inherit;
-}
-
-/* An open area's title sticks just below the job header while its points
-   scroll past, so a reader on a phone sees which part they're in and can
-   close it without scrolling back. It sticks only inside its own area, so
-   the one in view is the one shown. --job-head-h is set by Experience.jsx. */
-.job-area:has(> h4 > [aria-expanded='true']) > h4 {
-  position: sticky;
-  top: var(--job-head-h, 0px);
-  z-index: 1;
-  padding-bottom: var(--space-1);
-  border-bottom: 1px dashed color-mix(in srgb, var(--dim) 60%, var(--bg));
-  background: var(--bg);
-}
-
-.job-area-toggle {
-  display: grid;
-  grid-template-columns: 2ch minmax(0, 1fr);
-  width: 100%;
-}
-
-/* One character wide and one line tall, so it turns around its own centre.
-   Without align-self it would stretch to a wrapped title's height and swing
-   down and right as it turns. */
-.job-area-mark {
-  justify-self: start;
-  align-self: start;
-  width: 1ch;
-  text-align: center;
-  transition: transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1);
-}
-
-.job-area-toggle[aria-expanded='true'] .job-area-mark {
-  transform: rotate(90deg);
-}
-
-[data-motion='off'] .job-area-mark {
-  transition: none;
-}
-
-.job-area-sub {
-  grid-column: 2;
-  color: var(--dim);
-  font-size: var(--fs-small);
-  font-weight: 400;
-}
-
-/* The points line up with the area's title, past the arrow. */
-.job-area .reveal {
-  padding-left: 2ch;
-}
-
+/* Each area is a Fold (components/Fold), its title sticking below the job
+   header while open; Experience.jsx sets --fold-top to the header's height. */
 .job-area .points li + li {
   margin-top: var(--space-1);
 }

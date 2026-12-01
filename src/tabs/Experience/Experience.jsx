@@ -1,50 +1,20 @@
-import { useId, useLayoutEffect, useRef, useState } from 'react'
+import { useLayoutEffect, useRef } from 'react'
 import { experience } from '../../content/experience.js'
-import Reveal from '../../components/Reveal/Reveal.jsx'
+import Fold from '../../components/Fold/Fold.jsx'
 
 // One part of a job, closed to its title and a sub-title (dates and role)
 // until clicked, unless it starts open. Each part opens on its own.
 function Area({ area, startOpen = false }) {
-  const [open, setOpen] = useState(startOpen)
-  const id = useId()
   const sub = [area.dates, area.role].filter(Boolean).join(' · ')
-
-  // Closing an area from its stuck title would leave the reader past its
-  // end, further down the list. Scroll back by how far the area's top has
-  // gone above its title first, so the closed title stays where it was.
-  function toggle(event) {
-    if (open) {
-      const item = event.currentTarget.closest('.job-area')
-      const above = item.querySelector('h4').getBoundingClientRect().top - item.getBoundingClientRect().top
-      if (above > 0) item.closest('.out-scroll')?.scrollBy(0, -above)
-    }
-    setOpen((value) => !value)
-  }
-
   return (
     <li className="job-area">
-      <h4>
-        <button
-          type="button"
-          className="text-button reveal-toggle job-area-toggle"
-          aria-expanded={open}
-          aria-controls={id}
-          onClick={toggle}
-        >
-          <span className="job-area-mark" aria-hidden="true">
-            ▸
-          </span>
-          <span className="job-area-title">{area.title}</span>
-          {sub && <span className="job-area-sub">{sub}</span>}
-        </button>
-      </h4>
-      <Reveal id={id} open={open}>
+      <Fold title={area.title} sub={sub} startOpen={startOpen}>
         <ul className="points">
           {area.points.map((point) => (
             <li key={point}>{point}</li>
           ))}
         </ul>
-      </Reveal>
+      </Fold>
     </li>
   )
 }
@@ -80,16 +50,16 @@ export default function Experience() {
   )
 }
 
-// One job. Its header's height goes in --job-head-h, so an open area's title
-// can stick just below the header (see ExperienceTab.css). The height changes
-// with the width, since a long title wraps on a phone.
+// One job. Its header's height goes in --fold-top, so an open area's title
+// can stick just below the header (see Fold.css). The height changes with
+// the width, since a long title wraps on a phone.
 function Job({ job, first }) {
   const jobRef = useRef(null)
   const headRef = useRef(null)
 
   useLayoutEffect(() => {
     const head = headRef.current
-    const update = () => jobRef.current.style.setProperty('--job-head-h', `${head.offsetHeight}px`)
+    const update = () => jobRef.current.style.setProperty('--fold-top',`${head.offsetHeight}px`)
     update()
     const observer = new ResizeObserver(update)
     observer.observe(head)

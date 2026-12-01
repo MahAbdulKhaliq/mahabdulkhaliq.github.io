@@ -1,0 +1,59 @@
+/* A section that opens from its title: "▸ title", an optional sub-title
+   under it, and the body in a Reveal. */
+.fold-head {
+  margin: 0;
+  font-size: inherit;
+  line-height: inherit;
+}
+
+/* An open section's title sticks to the top of the box (or below a header,
+   whose height goes in --fold-top) while its body scrolls past, so a reader
+   on a phone sees which part they're in and can close it without scrolling
+   back. It sticks only inside its own section, so the one in view is the one
+   shown. A header above it needs a higher z-index, or this title paints over
+   it as its section scrolls out. */
+.fold:has(> .fold-head > [aria-expanded='true']) > .fold-head {
+  position: sticky;
+  top: var(--fold-top, 0px);
+  z-index: 1;
+  padding-bottom: var(--space-1);
+  border-bottom: 1px dashed color-mix(in srgb, var(--dim) 60%, var(--bg));
+  background: var(--bg);
+}
+
+.fold-toggle {
+  display: grid;
+  grid-template-columns: 2ch minmax(0, 1fr);
+  width: 100%;
+}
+
+/* One character wide and one line tall, so it turns around its own centre.
+   Without align-self it would stretch to a wrapped title's height and swing
+   down and right as it turns. */
+.fold-mark {
+  justify-self: start;
+  align-self: start;
+  width: 1ch;
+  text-align: center;
+  transition: transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.fold-toggle[aria-expanded='true'] .fold-mark {
+  transform: rotate(90deg);
+}
+
+[data-motion='off'] .fold-mark {
+  transition: none;
+}
+
+.fold-sub {
+  grid-column: 2;
+  color: var(--dim);
+  font-size: var(--fs-small);
+  font-weight: 400;
+}
+
+/* The body lines up with the title, past the arrow. */
+.fold > .reveal {
+  padding-left: 2ch;
+}

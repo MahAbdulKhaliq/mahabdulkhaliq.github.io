@@ -1,32 +1,58 @@
-/* About me: the portrait floats top right and the text wraps around it. */
+/* About me: on a wide screen the text is on the left and the portrait in a
+   column on the right, where it stays in view while the text scrolls. Not a
+   float: a stuck title beside a float would be narrowed to the float's edge,
+   and text scrolling under it would show past its end. */
+.about-figure {
+  margin: 0;
+}
+
 .about-photo {
   aspect-ratio: 2 / 3; /* taller than the Home portrait, so the cat fits */
-  float: right;
-  width: clamp(10rem, 22vw, 14rem);
-  margin: var(--space-1) 0 var(--space-4) clamp(1.25rem, 3vw, 2rem);
 }
 
-/* Headings read like prompt lines: "> how I got here". The ">" is decoration,
-   so screen readers skip it. */
-.about .sub::before {
-  content: '> ';
-  content: '> ' / '';
-  color: var(--dim);
+/* The photo's description, small and dim under it. */
+.about-caption {
+  margin-top: var(--space-2);
+  line-height: 1.45;
+  text-wrap: pretty;
 }
 
-.about-group:first-of-type .sub {
-  margin-top: 0;
+@media (min-width: 721px) {
+  .about {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) clamp(10rem, 22vw, 14rem);
+    column-gap: clamp(1.25rem, 3vw, 2rem);
+    align-items: start;
+  }
+
+  .about-figure {
+    position: sticky;
+    top: var(--space-1);
+    grid-column: 2;
+    grid-row: 1;
+    margin-top: var(--space-1);
+  }
 }
 
-/* Education sits below a dashed rule, like the gaps between jobs on Experience. */
-.about-education {
-  margin-top: var(--space-8);
-  padding-top: var(--space-8);
-  border-top: 1px dashed var(--rule);
+/* The story's parts and education are Folds (components/Fold): "▸ title",
+   at title size, open one at a time. An open part's title sticks to the top
+   of the box while its text scrolls past. */
+.about-fold .fold-head {
+  font-size: var(--fs-title);
+  line-height: 1.3;
 }
 
-.about-education .sub {
-  margin-top: 0;
+.about-fold + .about-fold {
+  margin-top: var(--space-4);
+}
+
+.about-fold .reveal-body > :first-child {
+  margin-top: var(--space-3);
+}
+
+/* A link that takes focus scrolls clear of a stuck title. */
+.out-scroll:has(.about) {
+  scroll-padding-top: 4rem;
 }
 
 .school {
@@ -49,17 +75,18 @@
   color: var(--text);
 }
 
-.about::after {
-  content: '';
-  display: block;
-  clear: both;
-}
-
 /* On a phone the About portrait sits above the text, at the Home portrait's size. */
 @media (max-width: 720px) {
   .about-photo {
-    float: none;
     width: 10rem;
-    margin: 0 0 1.25rem;
+  }
+
+  .about-figure {
+    margin-bottom: 1.25rem;
+  }
+
+  /* As wide as the photo above it. */
+  .about-caption {
+    max-width: 10rem;
   }
 }
