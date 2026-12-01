@@ -118,3 +118,10 @@
   color: var(--text);
   font-weight: 700;
 }
+
+/* A sentence describing a picture under it: the About photo, project
+   screenshots. */
+.caption {
+  font-style: italic;
+  text-align: center;
+}

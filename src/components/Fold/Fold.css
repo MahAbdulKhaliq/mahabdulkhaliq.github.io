@@ -53,7 +53,8 @@
   font-weight: 400;
 }
 
-/* The body lines up with the title, past the arrow. */
+/* The body and foot line up with the title, past the arrow. */
+.fold > .fold-foot,
 .fold > .reveal {
   padding-left: 2ch;
 }

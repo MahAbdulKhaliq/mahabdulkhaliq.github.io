@@ -25,6 +25,15 @@
     align-items: start;
   }
 
+  .about-figure-inline {
+    display: none;
+  }
+
+  .about-folds {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
   .about-figure {
     position: sticky;
     top: var(--space-1);
@@ -75,14 +84,82 @@
   color: var(--text);
 }
 
-/* On a phone the About portrait sits above the text, at the Home portrait's size. */
+/* On a phone the About portrait is at the top of the first part of the
+   story (About.jsx renders it there and in the column), at the Home
+   portrait's size. */
 @media (max-width: 720px) {
   .about-photo {
     width: 10rem;
   }
 
-  .about-figure {
-    margin-bottom: 1.25rem;
+  .about-figure-side {
+    display: none;
+  }
+
+  /* Full size, the photo is centred with its caption under it. As a
+     thumbnail it floats to the top right and the text wraps around it. The
+     open part's body (.reveal-body, overflow: hidden) contains the float. */
+  .about-figure-inline {
+    width: fit-content;
+    margin: 0 auto var(--space-4);
+  }
+
+  .about-figure-inline[data-small] {
+    float: right;
+    /* room on the right for the button that sticks out past the corner */
+    margin: 0.3rem 0.75rem var(--space-2) var(--space-3);
+  }
+
+  /* The caption takes the photo's width and adds none of its own, so the
+     box is only as wide as the photo, thumbnail or not. */
+  .about-figure-inline .reveal {
+    contain: inline-size;
+  }
+
+  /* The photo starts as a thumbnail. The magnifying glass on its top-right
+     corner enlarges it and shows the caption; pressed again, it shrinks it. */
+  .about-photo-frame {
+    position: relative;
+    width: fit-content;
+  }
+
+  .about-figure-inline .about-photo {
+    transition: width 0.3s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  .about-figure-inline[data-small] .about-photo {
+    width: 4.5rem;
+  }
+
+  [data-motion='off'] .about-figure-inline .about-photo {
+    transition: none;
+  }
+
+  .about-zoom {
+    position: absolute;
+    top: 0;
+    right: 0;
+    display: grid;
+    place-items: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    padding: 0;
+    border: 1px solid var(--rule);
+    background: var(--bg);
+    color: var(--green);
+    cursor: pointer;
+    transform: translate(40%, -40%);
+  }
+
+  .about-zoom:hover,
+  .about-zoom:focus-visible {
+    border-color: var(--amber);
+    color: var(--amber);
+  }
+
+  .about-zoom svg {
+    width: 1rem;
+    height: 1rem;
   }
 
   /* As wide as the photo above it. */

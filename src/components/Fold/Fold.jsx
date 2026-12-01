@@ -5,19 +5,23 @@ import './Fold.css'
 // A section closed to its title (and an optional sub-title) until clicked,
 // unless it starts open. While open, its title sticks to the top of the
 // scrolling box, or below a header set in --fold-top, until the section has
-// scrolled past. `heading` is the title's heading level.
-export default function Fold({ title, sub, startOpen = false, heading: Heading = 'h4', className, children }) {
+// scrolled past. `heading` is the title's heading level. `foot` is shown
+// after the body whether open or closed, so opening the body pushes it down.
+export default function Fold({ title, sub, foot, startOpen = false, heading: Heading = 'h4', className, children }) {
   const [open, setOpen] = useState(startOpen)
   const id = useId()
 
   // Closing from a stuck title would leave the reader past the section,
-  // further down the page. Scroll back by how far the section's top has gone
-  // above its title first, so the closed title stays where it was.
+  // further down the page. Scroll back by how far the title has been held
+  // below where it would sit unstuck, so the closed title stays where it was.
   function toggle(event) {
     if (open) {
-      const fold = event.currentTarget.closest('.fold')
-      const above = fold.querySelector('.fold-head').getBoundingClientRect().top - fold.getBoundingClientRect().top
-      if (above > 0) fold.closest('.out-scroll')?.scrollBy(0, -above)
+      const head = event.currentTarget.closest('.fold-head')
+      const stuck = head.getBoundingClientRect().top
+      head.style.position = 'static'
+      const unstuck = head.getBoundingClientRect().top
+      head.style.position = ''
+      if (stuck > unstuck) head.closest('.out-scroll')?.scrollBy(0, unstuck - stuck)
     }
     setOpen((value) => !value)
   }
@@ -42,6 +46,7 @@ export default function Fold({ title, sub, startOpen = false, heading: Heading =
       <Reveal id={id} open={open}>
         {children}
       </Reveal>
+      {foot && <div className="fold-foot">{foot}</div>}
     </div>
   )
 }

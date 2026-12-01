@@ -1,12 +1,22 @@
-// Leave repo or demo as '' to hide that link. `details` is optional: longer
-// text kept behind a "more info" toggle under the summary; leave it out for none.
-// `image` is a screenshot shown beside the project; leave it as '' for none,
-// and the text takes the full width.
+// Each project opens from its name to its summary and optional `details` (a
+// second paragraph). `tags` are a few one- or two-word descriptions of what
+// the project is; they, the `stack` and the links show under the name while
+// it is closed and move to the end of the text while it is open. `standout`
+// tags (such as "major project" or "capstone") go in front of them, filled in
+// green with a star; "personal" is filled in pink with a heart instead. `startOpen: true` opens a
+// project when the page loads. Leave repo or demo as '' to hide that link.
+// `image` is a screenshot shown beside the project, small until it opens;
+// leave it as '' for none, and the text takes the full width. `imageCaption`
+// is a short sentence under the screenshot, shown on wide screens while the
+// project is open.
 // `year` is when it was built; the Projects section sorts by it (newest first by default).
 export const projects = [
   {
     name: 'Voltway',
     year: 2026,
+    standout: ['major project'],
+    startOpen: true,
+    tags: ['EV charging', 'trip planner', 'charging curves', 'vehicle data', 'car comparison', 'maps', 'open data'],
     summary:
       "A free, no-login website for EV drivers and shoppers. It has a map of public chargers across Canada and the US, a trip planner that picks charging stops from your car's charging curve and plug types (including trips across the border), and specs and charging curves for 1,433 versions of the EVs sold in both countries, where every figure names its source.",
     details:
@@ -28,10 +38,12 @@ export const projects = [
     repo: 'https://github.com/MahAbdulKhaliq/voltway',
     demo: 'https://voltway-routing.vercel.app/',
     image: './projects/voltway.png',
+    imageCaption: 'A preview of a few pages in a mobile view.',
   },
   {
     name: 'Finance Toolkit',
     year: 2026,
+    tags: ['finance', 'calculators', 'investing', 'mortgages', 'retirement'],
     summary:
       'Four connected personal-finance calculators: what fund fees (MER) really cost over the years, CAGR, renting versus buying a home, and the age you could retire at. Each one reads as a sentence you edit in place, answered by a single figure.',
     details:
@@ -40,20 +52,26 @@ export const projects = [
     repo: 'https://github.com/MahAbdulKhaliq/finance-toolkit',
     demo: 'https://mahabdulkhaliq.github.io/finance-toolkit/',
     image: './projects/finance-toolkit.png',
+    imageCaption: 'The home page.',
   },
   {
     name: 'This website',
     year: 2026,
+    standout: ['personal'],
+    tags: ['portfolio', 'terminal UI'],
     summary:
       'A terminal-styled portfolio built with React and Vite. The page is one terminal window: each tab is a command that types itself, followed by its output. The text lives in data files apart from the components, and the build is a static bundle.',
     stack: ['React', 'Vite', 'CSS'],
     repo: 'https://github.com/MahAbdulKhaliq/mahabdulkhaliq.github.io',
     demo: '',
     image: './projects/portfolio.png',
+    imageCaption: 'The main page.',
   },
   {
     name: 'Workout Repository (Capstone)',
     year: 2021,
+    standout: ['capstone'],
+    tags: ['fitness', 'web app'],
     summary:
       'My capstone project at Mohawk College: a strength-training web app. It has an exercise library you can search and filter by muscle group and equipment, workouts you build from those exercises, workout logs, and favourites, ratings and comments on each exercise. Accounts have user and admin roles, and admins manage the exercise catalogue.',
     stack: ['C#', 'ASP.NET Core MVC', 'Razor', 'Entity Framework Core', 'SQL Server', 'Bootstrap'],
@@ -64,32 +82,38 @@ export const projects = [
   {
     name: 'Hamilton Points of Interest Map',
     year: 2020,
+    tags: ['maps', 'open data', 'tourism', 'coursework'],
     summary:
       "An interactive map of Hamilton's accommodations, libraries, waterfalls and tourist spots: 356 places from the City of Hamilton's open data. You can search by name, address or keyword, filter by category, and click a pin for its details. It was first built on Bing Maps and moved to Leaflet and OpenStreetMap when Bing retired its free keys.",
     stack: ['JavaScript', 'Leaflet', 'OpenStreetMap', 'Bootstrap', 'Open data'],
     repo: 'https://github.com/MahAbdulKhaliq/hamilton-map',
     demo: 'https://mahabdulkhaliq.github.io/hamilton-map/',
     image: './projects/hamilton-map.png',
+    imageCaption: 'The map with every place shown.',
   },
   {
     name: 'CompSci Squares',
     year: 2018,
+    tags: ['game', 'coursework'],
     summary:
       'Two-player tic-tac-toe where every square has to be won: pick one, then beat a "celebrity guest" at Rock, Paper, Scissors, Lizard, Spock to claim it, or it goes to your opponent. It is the original Python console program from my coursework, running in the browser through PyScript.',
     stack: ['Python', 'PyScript'],
     repo: 'https://github.com/MahAbdulKhaliq/tictactoe-rpsls',
     demo: 'https://mahabdulkhaliq.github.io/tictactoe-rpsls/',
     image: './projects/tictactoe-rpsls.png',
+    imageCaption: 'A new game, waiting for a player name.',
   },
   {
     name: 'React Calculators',
     year: 2019,
+    tags: ['calculators', 'coursework'],
     summary:
       'Two small React apps: a grades calculator that groups results by course and shows each one\'s minimum, maximum and average, and a dice roller with any number of dice and sides.',
     stack: ['React', 'Bootstrap'],
     repo: 'https://github.com/MahAbdulKhaliq/react-calculators',
     demo: 'https://mahabdulkhaliq.github.io/react-calculators/',
     image: './projects/react-calculators.png',
+    imageCaption: 'The home page.',
   },
 ]
 

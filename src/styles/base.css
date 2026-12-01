@@ -5,6 +5,7 @@
   --rule: #2a3541;    /* panel borders and dividers */
   --green: #8fdc8a;   /* prompts and headings */
   --amber: #f0b429;   /* cursor, focus ring and hover */
+  --pink: #f49ac1;    /* the "personal" project tag */
 
   --mono: 'JetBrains Mono Variable', ui-monospace, 'Cascadia Code', Consolas, monospace;
 
