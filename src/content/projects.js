@@ -3,7 +3,7 @@
 // the project is; they, the `stack` and the links show under the name while
 // it is closed and move to the end of the text while it is open. `standout`
 // tags (such as "major project" or "capstone") go in front of them, filled in
-// green with a star; "personal" is filled in pink with a heart instead. `startOpen: true` opens a
+// green with a star; "personal" is filled in pink with a heart instead, and "in progress" in yellow with a warning sign. `startOpen: true` opens a
 // project when the page loads. Leave repo or demo as '' to hide that link.
 // `image` is a screenshot shown beside the project, small until it opens;
 // leave it as '' for none, and the text takes the full width. `imageCaption`
@@ -39,6 +39,21 @@ export const projects = [
     demo: 'https://voltway-routing.vercel.app/',
     image: './projects/voltway.png',
     imageCaption: 'A preview of a few pages in a mobile view.',
+  },
+  {
+    name: 'Unnamed Bitcoin Site',
+    year: 2026,
+    standout: ['in progress'],
+    tags: ['cryptocurrency', 'bitcoin', 'research', 'power law', 'price history', 'data visualization'],
+    summary:
+      "A personal study of Bitcoin's price history. It fits power-law lines to past cycle tops and bottoms, ranks today's live price against every day since 2010, and tests how well the lines held on data they had not seen. It describes past prices and makes no forecasts.",
+    details:
+      'A static Astro site, rebuilt after each daily close by a scheduled GitHub Actions job. Every fit, extreme and projection is reproducible from committed data and covered by tests, and the live price comes straight from Coin Metrics in your browser. Built with Claude Code.',
+    stack: ['Astro', 'TypeScript', 'Chart.js', 'Coin Metrics', 'JSON Schema (Ajv)', 'GitHub Actions', 'Vercel', 'Vitest', 'Playwright', 'Claude Code'],
+    repo: '',
+    demo: 'https://bitcoin-site-one.vercel.app/',
+    image: './projects/bitcoin-site.png',
+    imageCaption: 'The Power-law bands page on a desktop.',
   },
   {
     name: 'Finance Toolkit',

@@ -59,6 +59,7 @@ function ShotImage({ project }) {
 // Standout tags are filled in green with a star, except these.
 const STANDOUT_LOOKS = {
   personal: { mark: '♥', className: 'project-tag-personal' },
+  'in progress': { mark: '⚠', className: 'project-tag-progress' },
 }
 
 // A project's tags (standout ones first), its stack and its links.

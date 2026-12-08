@@ -138,6 +138,12 @@
   background: var(--pink);
 }
 
+/* "in progress" is yellow with a warning sign. */
+.project-tags .project-tag-progress {
+  border-color: var(--yellow);
+  background: var(--yellow);
+}
+
 .row .project-tech {
   margin-top: var(--space-2);
   line-height: 1.5;

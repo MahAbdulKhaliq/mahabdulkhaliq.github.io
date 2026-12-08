@@ -6,6 +6,7 @@
   --green: #8fdc8a;   /* prompts and headings */
   --amber: #f0b429;   /* cursor, focus ring and hover */
   --pink: #f49ac1;    /* the "personal" project tag */
+  --yellow: #f5d90a;  /* the "in progress" project tag */
 
   --mono: 'JetBrains Mono Variable', ui-monospace, 'Cascadia Code', Consolas, monospace;
 
