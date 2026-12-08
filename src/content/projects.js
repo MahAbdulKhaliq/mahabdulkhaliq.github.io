@@ -50,7 +50,7 @@ export const projects = [
     details:
       'A static Astro site, rebuilt after each daily close by a scheduled GitHub Actions job. Every fit, extreme and projection is reproducible from committed data and covered by tests, and the live price comes straight from Coin Metrics in your browser. Built with Claude Code.',
     stack: ['Astro', 'TypeScript', 'Chart.js', 'Coin Metrics', 'JSON Schema (Ajv)', 'GitHub Actions', 'Vercel', 'Vitest', 'Playwright', 'Claude Code'],
-    repo: '',
+    repo: 'https://github.com/MahAbdulKhaliq/unnamed-bitcoin-site',
     demo: 'https://unnamed-bitcoin-site.vercel.app/',
     image: './projects/bitcoin-site.png',
     imageCaption: 'The Power-law bands page on a desktop.',
