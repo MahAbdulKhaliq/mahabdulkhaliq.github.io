@@ -12,10 +12,25 @@
 // `year` is when it was built; the Projects section sorts by it (newest first by default).
 export const projects = [
   {
+    name: 'Yet Another Warframe Site (YAWS)',
+    year: 2026,
+    standout: ['major project', 'in progress'],
+    startOpen: true,
+    tags: ['gaming', 'Warframe', 'live tracker', 'build planner', 'DPS calculator', 'drop tables', 'saved data', 'open data'],
+    summary:
+      "A free, no-login companion site for the game Warframe. It tracks the game's live missions, timers and vendors, searches the official drop tables by item, mission or enemy, and grades Riven mods and looks up their prices. Its build planner covers Warframes, companions and over 600 weapons, and turns a build into a link you can share. It has one of the most in-depth DPS calculators for the game, counting critical hits, status effects, damage over time, reloads, melee stance combos, buffs and damage to groups of enemies. Your builds, weekly checklist and settings are saved in your browser.",
+    details:
+      "Static Astro pages with Solid islands, plus Vercel Functions for the live game data and Riven prices. If the official feed can't be reached, the site falls back to community sources. Game data comes from the official exports and community datasets, and a daily GitHub Actions job checks them for updates. The damage math has unit tests, and Playwright runs the site in desktop and mobile browsers. Built with Claude Code.",
+    stack: ['Astro', 'Solid', 'TypeScript', 'Valibot', 'Vercel Functions', 'GitHub Actions', 'Vitest', 'Playwright', 'Claude Code'],
+    repo: '',
+    demo: 'https://yet-another-warframe-site.vercel.app/',
+    image: './projects/yaws.jpg',
+    imageCaption: "The site's link preview image.",
+  },
+  {
     name: 'Voltway',
     year: 2026,
     standout: ['major project'],
-    startOpen: true,
     tags: ['EV charging', 'trip planner', 'charging curves', 'vehicle data', 'car comparison', 'maps', 'open data'],
     summary:
       "A free, no-login website for EV drivers and shoppers. It has a map of public chargers across Canada and the US, a trip planner that picks charging stops from your car's charging curve and plug types (including trips across the border), and specs and charging curves for 1,433 versions of the EVs sold in both countries, where every figure names its source.",
@@ -43,7 +58,6 @@ export const projects = [
   {
     name: 'Unnamed Bitcoin Site',
     year: 2026,
-    standout: ['in progress'],
     tags: ['cryptocurrency', 'bitcoin', 'research', 'power law', 'price history', 'data visualization'],
     summary:
       "A personal study of Bitcoin's price history. It fits power-law lines to past cycle tops and bottoms, ranks today's live price against every day since 2010, and tests how well the lines held on data they had not seen. It describes past prices and makes no forecasts.",
